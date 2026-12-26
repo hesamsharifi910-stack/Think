@@ -32,3 +32,11 @@ jobs:
       - name: Run tests
         run: gradle :app:testDebugUnitTest --stacktrace
         continue-on-error: true
+
+      - name: Publish release
+        run: gh release create "build-${{ github.run_number }}" app/build/outputs/apk/debug/app-debug.apk --title "Think build ${{ github.run_number }}" --notes "Debug APK"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+permissions:
+  contents: write
